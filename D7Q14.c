@@ -1,12 +1,11 @@
-// Write a program in C to input a character and specify it as a vowel or consonant. First check that the user inputs only an alphabet.
-
+//Write a program to input a character and check whether it is a vowel or consonant using if–else
 #include <stdio.h>
 int main()
 {
     	char c;
 
     	// Input a character
-	printf("Enter the Character: ");
+		printf("Enter the Character: ");
     	scanf("%c", &c);
 
     	// First check whether the character is an alphabet
@@ -21,7 +20,7 @@ int main()
         	{
             	printf("Consonant \n");
         	}
-    	}
+		}
     	else
     	{
         	printf("Please enter an alphabet only \n");
