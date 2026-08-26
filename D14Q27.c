@@ -4,19 +4,19 @@
 
 int main()
 {
-    	int n;
+	int n;
 	int sum = 0;
 
-    	// Input the value of n
+	// Input the value of n
 	printf("Enter the n odd numbers: ");
-    	scanf("%d", &n);
+	scanf("%d", &n);
 
-    	// Add the first n odd numbers
-    	for (int i = 1; i <= (2*n - 1); i = i + 2)
-    	{
+	// Add the first n odd numbers
+	for (int i = 1; i <= (2*n - 1); i = i + 2)
+	{
 		sum = sum + i;
-    	}
+	}
    	printf("%d\n", sum);
 
-    	return 0;
+	return 0;
 }
