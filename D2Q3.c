@@ -2,21 +2,22 @@
 
 #include <stdio.h>
 
-int main(){
-    	int l, b;
-    	int area, perimeter;
+int main()
+{
+	int l, b;
+	int area, perimeter;
 
-    	// Input length and breadth
+	// Input length and breadth
 	printf("Enter the length: ");
-    	scanf("%d", &l);
+	scanf("%d", &l);
 	printf("Enter the breadth: ");
 	scanf("%d", &b);
 
-    	area = l * b;
+	area = l * b;
 
-    	perimeter = 2 * (l + b);
+	perimeter = 2 * (l + b);
 
-    	printf("Area=%d, Perimeter=%d \n", area, perimeter);
+	printf("Area=%d, Perimeter=%d \n", area, perimeter);
 
-    	return 0;
+	return 0;
 }
