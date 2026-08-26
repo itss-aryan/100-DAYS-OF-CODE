@@ -4,19 +4,18 @@
 
 int main()
 {
-    	int n;
+	int n;
 	int product = 1;
 
-    	// Input the value of n
+	// Input the value of n
 	printf("Enter the value of n numbers: ");
-    	scanf("%d", &n);
+	scanf("%d", &n);
 
-    	for (int i = 2; i <= n; i = i + 2)
-    	{
-        	product = product * i;
-    	}
+	for (int i = 2; i <= n; i = i + 2)
+	{
+		product = product * i;
+	}
 
-    	printf("%d\n", product);
-
-    	return 0;
+	printf("%d\n", product);
+	return 0;
 }
