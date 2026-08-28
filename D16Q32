@@ -1,0 +1,34 @@
+// Q32: Write a program to check if a number is a palindrome.
+
+#include <stdio.h>
+int main()
+{
+  int number, original;
+  int reverse = 0, remainder;
+  
+  // Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+  
+  // Store the original number
+  original = number;
+  
+  // Reverse the number
+  while (number != 0)
+  {
+          remainder = number % 10;
+          reverse = reverse * 10 + remainder;
+          number = number / 10;
+  }
+  
+  // Check Palindrome
+  if (original == reverse)
+  {
+          printf("Palindrome \n");
+  }
+  else
+  {
+          printf("Not palindrome \n");
+  }
+  return 0;
+} 
