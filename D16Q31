@@ -1,0 +1,27 @@
+// Q31: Write a program to take a number as input and print its equivalent binary representation.
+
+#include <stdio.h>
+int main()
+{
+  int number;
+  int binary=0;
+  int remainder;
+  int place=1;
+
+  // Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+
+  // Convert decimal number to binary
+  while (number != 0)
+  {
+          remainder = number % 2;
+          binary = binary + (remainder * place);
+          place = place * 10;
+          number = number / 2;
+  }
+
+  // Display the binary representation
+  printf("%d\n", binary);
+  return 0;
+}
