@@ -1,0 +1,35 @@
+// Q33: Write a program to check if a number is an Armstrong number.
+
+#include <stdio.h>
+int main()
+{
+  int number, original;
+  int remainder;
+  int sum = 0;
+
+  // Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+
+  // Store the original number
+  original = number;
+
+  // Sum of cubes of all digits
+  while (number != 0)
+  {
+  remainder = number % 10;
+  sum = sum + (remainder * remainder * remainder);
+  number = number / 10;
+  }
+
+  // Check whether the number is an Armstrong number
+  if (original == sum)
+  {
+    printf("Armstrong\n");
+  }
+  else
+  {
+    printf("Not Armstrong\n");
+  }
+  return 0;
+}
