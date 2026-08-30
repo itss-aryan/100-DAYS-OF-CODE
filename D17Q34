@@ -1,0 +1,33 @@
+// Q34: Write a program to check if a number is prime.
+
+#include <stdio.h>
+
+int main()
+{
+  int number;
+  int count = 0;
+
+  // Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+
+  // Count the factors of the number
+  for (int i = 1; i <= number; i++)
+  {
+    if (number % i == 0)
+    {
+      count++;
+    }
+  }
+
+  // Prime number has 2 Factors
+  if (count == 2)
+  {
+    printf("Prime \n");
+  }
+  else
+  {
+    printf("Not prime \n");
+  }
+  return 0;
+}
