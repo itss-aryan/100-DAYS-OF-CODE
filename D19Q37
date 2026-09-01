@@ -1,0 +1,36 @@
+// Q37: Write a program to find the LCM of two numbers.
+
+#include <stdio.h>
+int main()
+{
+  int num1, num2;
+  int lcm;
+
+  // Input two numbers
+  printf("Enter two numbers: ");
+  scanf("%d %d", &num1, &num2);
+
+  // Find the greater number
+  if (num1 > num2)
+  {  
+    lcm = num1;
+  }
+  else
+  {
+    lcm = num2;
+  }
+
+  // Find the LCM
+  while (1)
+  {
+    if (lcm % num1 == 0 && lcm % num2 == 0)
+    {
+      break;
+    }
+    lcm++;
+  }
+
+  // Display the LCM
+  printf("%d \n", lcm);
+  return 0;
+}
