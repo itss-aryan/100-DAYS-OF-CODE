@@ -1,0 +1,32 @@
+// Q39: Write a program to find the product of odd digits of a number.
+
+#include <stdio.h>
+int main()
+{
+  int number;
+  int remainder;
+  int product = 1;
+
+  // Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+
+  // Find the product of odd digits
+  while (number != 0)
+  {
+    remainder = number % 10;
+
+    // Check if the digit is odd
+    if (remainder % 2 != 0)
+    {
+      product = product * remainder;
+    }
+
+    number = number / 10;
+  }
+
+  // Display the product
+  printf("%d\n", product);
+
+  return 0;
+}
