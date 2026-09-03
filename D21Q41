@@ -1,0 +1,33 @@
+// Q41: Write a program to swap the first and last digit of a number.
+
+#include <stdio.h>
+int main()
+{
+  int number; 
+  int first,last, middle;
+  int divisor = 1;
+  int temp;
+
+  //Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+
+  temp = number;
+
+  while (temp >= 10)
+  {
+    temp = temp / 10;
+    divisor = divisor * 10;
+  }
+
+  first = number / divisor;
+  last = number % 10;
+
+  middle = (number % divisor) / 10;
+
+  number = (last * divisor) + (middle * 10) + first;
+
+  //Print the swap number
+  printf("%d\n", number);
+  return 0;
+}
