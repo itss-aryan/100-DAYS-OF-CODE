@@ -1,0 +1,32 @@
+// Q42: Write a program to check if a number is a perfect number.
+
+#include <stdio.h>
+int main()
+{
+  int number;
+  int sum = 0;
+
+  // Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+
+  // Find the sum of factors excluding the number
+  for (int i = 1; i < number; i++)
+  {
+    if (number % i == 0)
+    {
+      sum = sum + i;
+    }
+  }
+
+  // Check if the sum is equal to the original number
+  if (sum == number)
+  {
+    printf("Perfect number \n");
+  }
+  else
+  {
+    printf("Not perfect number \n");
+  }
+  return 0;
+}
