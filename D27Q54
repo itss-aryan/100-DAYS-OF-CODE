@@ -1,0 +1,54 @@
+/*
+Q54: Write a program to print the following pattern:
+    *
+   ***
+  *****
+ *******
+  *****
+   ***
+    *
+*/
+
+#include <stdio.h>
+int main()
+{
+  int i, j;
+  
+  // Print the upper half of the pattern
+  for (i = 1; i <= 7; i = i + 2)
+  {
+    // Print spaces
+    for (j = 1; j <= (7 - i) / 2; j++)
+    {
+      printf(" ");
+    }
+  
+    // Print stars
+    for (j = 1; j <= i; j++)
+    {
+      printf("*");
+    }
+    // Move to next line
+    printf("\n");
+  }
+
+  // Print the lower half of the pattern
+  for (i = 5; i >= 1; i = i - 2)
+  {
+    // Print spaces
+    for (j = 1; j <= (7 - i) / 2; j++)
+    {
+      printf(" ");
+    }
+  
+    // Print stars
+    for (j = 1; j <= i; j++)
+    {
+      printf("*");
+    }
+
+    // Move to next line
+    printf("\n");
+  }
+  return 0;
+}
