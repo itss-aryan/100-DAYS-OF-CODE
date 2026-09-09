@@ -1,0 +1,36 @@
+// Q55: Write a program to print all the prime numbers from 1 to n.
+
+#include <stdio.h>
+int main()
+{
+  int n;
+  
+  // Input value of n
+  printf("Enter how many numbers: ");
+  scanf("%d", &n);
+  
+  // Check each number from 2 to n
+  for (int i = 2; i <= n; i++)
+  {
+    int count = 0;
+  
+    // Factors of i
+    for (int j = 1; j <= i; j++)
+    {
+      if (i % j == 0)
+      {
+        count++;
+      }
+		}
+    // A prime number has exactly two factors
+    if (count == 2)
+    {
+      printf("%d ", i);
+    }
+  }
+
+  // Move to next line
+  printf("\n");
+
+  return 0;
+}
