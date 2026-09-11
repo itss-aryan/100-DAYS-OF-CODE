@@ -1,0 +1,30 @@
+// Q57: Find the sum of array elements.
+
+#include <stdio.h>
+int main()
+{
+  int n;
+  int arr[100];
+  int sum=0;
+  
+  //Input the number of elements
+  printf("Enter the number of elements: ");
+  scanf("%d",&n);
+  
+  //Input the elements of array
+  printf("Enter the elements: ");
+  for (int i=0; i<n; i++)
+  {
+    scanf("%d", &arr[i]);
+  }
+  
+  //Sum of array elements 
+  for( int i=0; i<n; i++)
+  {
+    sum = sum + arr[i];
+  }
+  
+  //Print sum
+  printf("%d \n",sum);
+  return 0;
+}
