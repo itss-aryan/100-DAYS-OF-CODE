@@ -1,0 +1,52 @@
+// Q63: Merge two arrays.
+
+#include <stdio.h>
+int main()
+{
+  int n1, n2;
+  int arr1[100], arr2[100], merged[200];
+  int i;
+
+  // Input the size of the first array
+  printf("Enter the size of first array: ");
+  scanf("%d", &n1);
+  
+  // Input elements of the first array
+  printf("Enter the first array elements: ");
+  for (i = 0; i < n1; i++)
+  {
+    scanf("%d", &arr1[i]);
+  }
+  
+  // Input the size of the second array
+  printf("Enter the size of second array: ");
+  scanf("%d", &n2);
+
+  // Input elements of the second array
+  printf("Enter the second array elements: ");
+  for (i = 0; i < n2; i++)
+  {
+    scanf("%d", &arr2[i]);
+  }
+  
+  // Copy the first array into the merged array
+  for (i = 0; i < n1; i++)
+  {
+    merged[i] = arr1[i];
+  }
+  
+  // Copy the second array after the first array
+  for (i = 0; i < n2; i++)
+  {
+    merged[n1 + i] = arr2[i];
+  }
+
+  // Print the merged array
+  for (i = 0; i < n1 + n2; i++)
+  {
+    printf("%d ", merged[i]);
+  }
+  
+  printf("\n");
+  return 0;
+}
