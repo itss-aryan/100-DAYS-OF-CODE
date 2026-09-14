@@ -1,0 +1,38 @@
+// Q64: Find the digit that occurs the most times in an integer number.
+
+#include <stdio.h>
+int main()
+{
+  int number;
+  int digit;
+  int count[10] = {0};
+  int maxCount = 0, mostDigit = 0;
+  int i;
+
+  // Input the number
+  printf("Enter the number: ");
+  scanf("%d", &number);
+  
+  // Count the occurrence of each digit
+  while (number != 0)
+  {
+    digit = number % 10;
+    count[digit]++;
+    number = number / 10;
+  }
+  
+  // Find the digit with highest occurrence
+  for (i = 0; i <= 9; i++)
+  {
+    if (count[i] > maxCount)
+    {
+      maxCount = count[i];
+      mostDigit = i;
+    }
+  }
+
+  // Display the digit that occurs the most
+  printf("%d \n", mostDigit);
+  
+  return 0;
+}
