@@ -1,0 +1,63 @@
+// Q65: Search in a sorted array using binary search.
+
+#include <stdio.h>
+
+int main()
+{
+  int n, search;
+  int arr[100];
+  int low, high, mid;
+  int index = -1;
+  int i;
+  
+  // Input the number of elements
+  printf("Enter size of array: ");
+  scanf("%d", &n);
+  
+  // Input the elements of the sorted array
+  printf("Enter the array elements: ");
+  for (i = 0; i < n; i++)
+  {
+    scanf("%d", &arr[i]);
+  }
+
+  // Input the element to search
+  printf("Enter the element to search: ");
+  scanf("%d", &search);
+  
+  // Set starting and ending indexes
+  low = 0;
+  high = n - 1;
+
+  // Binary search
+  while (low <= high)
+  {
+    mid = (low + high) / 2;
+    
+    if (arr[mid] == search)
+    {
+      index = mid;
+      break;
+    }
+    else if (search > arr[mid])
+    {
+      low = mid + 1;
+    }
+    else
+    {
+      high = mid - 1;
+    }
+  }
+
+  // Display the result
+  if (index != -1)
+  {
+    printf("Found at index %d \n", index);
+  }
+  else
+  {
+    printf("-1 \n");
+  }
+  
+  return 0;
+}
