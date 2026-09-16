@@ -1,0 +1,57 @@
+// Q66: Insert an element in a sorted array at the appropriate position.
+
+#include <stdio.h>
+int main()
+{
+  int n, element, position;
+  int arr[100];
+  int i;
+  
+  // Input the number of elements
+  printf("Enter number of elements: ");
+  scanf("%d", &n);
+  
+  // Input the elements of the sorted array
+  printf("Enter elements of sorted array: ");
+  for (i = 0; i < n; i++)
+  {
+    scanf("%d", &arr[i]);
+  }
+  
+  // Input the element to insert
+  printf("Enter element to insert: ");
+  scanf("%d", &element);
+  
+  // Find the appropriate position
+  position = n;
+  
+  for (i = 0; i < n; i++)
+  {
+    if (element < arr[i])
+    {
+      position = i;
+      break;
+    }
+  }
+
+  // Shift elements one position to the right
+  for (i = n; i > position; i--)
+  {
+    arr[i] = arr[i - 1];
+  }
+  
+  // Insert new element
+  arr[position] = element;
+  
+  // Increase size of the array
+  n++;
+
+  // Print updated array
+  for (i = 0; i < n; i++)
+  {
+    printf("%d ", arr[i]);
+  }
+  printf("\n");
+
+  return 0;
+}
