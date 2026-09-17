@@ -1,0 +1,45 @@
+// Q67: Insert an element in an array at a given position.
+
+#include <stdio.h>
+int main()
+{
+  int n, position, element;
+  int arr[100];
+  int i;
+  
+  // Size of array
+  printf("Enter the size of array: ");
+  scanf("%d", &n);
+  
+  // Array elements
+  printf("Enter the array elements: ");
+  for (i = 0; i < n; i++)
+  {
+    scanf("%d", &arr[i]);
+  }
+  
+  // Position and element to insert
+  printf("Enter the position & Element: ");
+  scanf("%d %d", &position, &element);
+  
+  // Shift elements to right side 
+  for (i = n; i > position; i--)
+  {
+    arr[i] = arr[i - 1];
+  }
+
+  // Insert new element at given position
+  arr[position] = element;
+  
+  // Increase size of array
+  n++;
+  
+  // Print updated array
+  for (i = 0; i < n; i++)
+  {
+    printf("%d ", arr[i]);
+  }
+  
+  printf("\n");
+  return 0;
+}
