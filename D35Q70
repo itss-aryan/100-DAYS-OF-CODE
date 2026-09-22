@@ -1,0 +1,51 @@
+// Q70: Rotate an array to the right by k positions.
+
+#include <stdio.h>
+
+int main()
+{
+  int n, k;
+  int arr[100];
+  int i, j, last;
+
+  // Input size of array
+  printf("Enter size of array: ");
+  scanf("%d", &n);
+
+  // Input array elements
+  printf("Array elements: ");
+  for (i = 0; i < n; i++)
+  {
+    scanf("%d", &arr[i]);
+  }
+
+  // Input positions to rotate
+  printf("Positions to rotate: ");
+  scanf("%d", &k);
+
+  // Rotate array k times
+  for (i = 1; i <= k; i++)
+  {
+    // Store last element
+    last = arr[n - 1];
+
+    // Shift all elements one position to right
+    for (j = n - 1; j > 0; j--)
+    {
+      arr[j] = arr[j - 1];
+    }
+
+    // Put the last element at beginning
+    arr[0] = last;
+  }
+
+  // Rotated array
+  for (i = 0; i < n; i++)
+  {
+    printf("%d ", arr[i]);
+  }
+
+  printf("\n");
+
+  return 0;
+}
