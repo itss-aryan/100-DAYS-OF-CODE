@@ -1,0 +1,38 @@
+// Q72: Find the sum of all elements in a matrix.
+
+#include <stdio.h>
+int main()
+{
+  int rows, columns;
+  int matrix[100][100];
+  int sum = 0;
+  int i,j;
+
+  // Input number of rows and columns
+  printf("Enter rows and columns: ");
+  scanf("%d %d", &rows, &columns);
+  
+  // Input matrix elements
+  printf("Enter matrix elements below \n");
+  for (i = 0; i < rows; i++)
+  {
+    for (j = 0; j < columns; j++)
+    {
+      scanf("%d", &matrix[i][j]);
+    }
+  }
+
+  // Sum of all matrix elements
+  for (i = 0; i < rows; i++)
+  {
+    for (j = 0; j < columns; j++)
+    {
+      sum = sum + matrix[i][j];
+    }
+  }
+
+  //Display sum
+  printf("%d \n", sum);
+  
+  return 0;
+}
