@@ -1,0 +1,37 @@
+//Q92: Find the first repeating lowercase alphabet in a string.
+
+#include <stdio.h>
+int main()
+{
+  char str[100];
+  int flag = 0;
+  int i, j;
+
+  scanf("%99s", str);
+
+  // Check repeating lowercase alphabets
+  for(i = 0; str[i] != '\0'; i++)
+  {
+    for(j = i + 1; str[j] != '\0'; j++)
+    {
+      if( str[i] == str[j] && str[i] >= 'a' && str[i] <= 'z')
+      {
+        printf("%c", str[i]);
+        flag = 1;
+        break;
+      }
+    }
+    
+    if(flag == 1) // Break Outer loop
+    {
+        break;
+    }
+  }
+
+  if(flag == 0)
+  {
+      printf("No repeating character");
+  }
+
+  return 0;
+}
