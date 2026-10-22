@@ -1,0 +1,53 @@
+//Q93: Check if two strings are anagrams of each other.
+
+
+#include <stdio.h>
+int main()
+{
+  char str1[100], str2[100];
+  int count1, count2, flag = 0;
+  int i, j;
+
+  scanf("%99s", str1);
+  scanf("%99s", str2);
+
+  for(i = 0; str1[i] != '\0'; i++) //selects one character from 1st string
+  {
+    count1 = 0;
+    count2 = 0;
+
+    for(j = 0; str1[j] != '\0'; j++) //Count character in 1st string 
+    {
+        if(str1[i] == str1[j]) 
+            count1++;
+    }
+
+    for(j = 0; str2[j] != '\0'; j++) //Count character in 2nd string 
+    {
+        if(str1[i] == str2[j])
+            count2++;
+    }
+
+    if(count1 != count2) //Compare frequency of character
+    {
+        flag = 1;
+        break;
+    }
+  }
+
+  for(i = 0; str2[i] != '\0'; i++) //Check if string2 is greater than string1
+  {
+      if(str1[i] == '\0')
+      {
+          flag = 1;
+          break;
+      }
+  }
+
+  if(flag == 0)
+      printf("Anagrams");
+  else
+      printf("Not anagrams");
+
+  return 0;
+}
