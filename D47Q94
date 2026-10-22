@@ -1,0 +1,47 @@
+//Q94: Find the longest word in a sentence.
+
+#include <stdio.h>
+int main()
+{
+  char str[100], longest[100];
+  int start=0, count=0, max=0;
+  int i,j;
+
+  fgets(str, sizeof(str), stdin);
+
+  for(i = 0; ; i++) //Check each character of sentence
+  {
+    if(str[i] == ' ' || str[i] == '\n' || str[i] == '\0')  //When one word is ended 
+    {
+      if(count > max) //Check if current word is longer
+      {
+        max = count;
+
+        for(j = 0; j < count; j++)  //Copy current word into longest array
+        {
+          longest[j] = str[start + j];
+        }
+
+        longest[j] = '\0';  //Insert Null in array
+      }
+
+      count = 0;  //Reset count
+      start = i + 1; //Update start
+    }
+    else
+    {
+      count++;  //Count character
+    }
+
+    if(str[i] == '\0')
+    {
+        break;
+    }
+  }
+
+  if(max > 0)
+  {
+    printf("%s", longest);
+  }
+  return 0;
+}
