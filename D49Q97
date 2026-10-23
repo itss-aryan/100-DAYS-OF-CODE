@@ -1,0 +1,23 @@
+//Q97: Print the initials of a name.
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+  char str[100];
+  char *word;
+
+  fgets(str, sizeof(str), stdin);
+
+  word = strtok(str, " \n");
+
+  while(word != NULL)
+  {
+      printf("%c.", word[0]);
+
+      word = strtok(NULL, " \n");
+  }
+
+  return 0;
+}
