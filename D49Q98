@@ -1,0 +1,35 @@
+//Q98: Print initials of a name with the surname displayed in full.
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+  char str[100], surname[100];
+  char *word, *next;
+
+  //String Input
+  fgets(str, sizeof(str), stdin); 
+
+  //Extract first word
+  word = strtok(str, " \n");
+
+  while(word != NULL)
+  {
+    next = strtok(NULL, " \n"); //Gets next word
+  
+    if(next == NULL)
+    {
+        strcpy(surname, word);
+        printf(" %s", surname);
+    }
+    else
+    {
+        printf("%c.", word[0]);
+    }
+
+    word = next;
+  }
+
+  return 0;
+}
