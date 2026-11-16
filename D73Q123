@@ -1,0 +1,83 @@
+//Q123: Read a text file and count the total number of characters, words, and lines. A word is defined as a sequence of non-space characters separated by spaces or newlines.
+
+/*
+Sample Test Cases:
+Input 1:
+File: sample.txt (Content: Hello world\nThis is C programming)
+Output 1:
+Characters: 31
+Words: 5
+Lines: 2
+
+*/
+
+#include <stdio.h>
+int main()
+{
+    FILE *fp;
+    int ch;
+    int characters = 0, words = 0, lines = 0;
+    int flag = 0, last = '\0';
+
+    //Create file
+    fp = fopen("sample.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Error creating file!");
+        return 1;
+    }
+
+    //Write content in file
+    fprintf(fp, "Hello world\n");
+    fprintf(fp, "This is C programming");
+
+    fclose(fp);
+
+    //Open file in read mode
+    fp = fopen("sample.txt", "r");
+
+    if (fp == NULL)
+    {
+        printf("File not found!");
+        return 1;
+    }
+
+    //Count characters, words, and lines
+    while ((ch = fgetc(fp)) != EOF)
+    {
+        characters++;
+
+        if (ch == '\n')
+        {
+            lines++;
+        }
+
+        if (ch == ' ' || ch == '\n')
+        {
+            flag = 0;
+        }
+        else if (flag == 0)
+        {
+            words++;
+            flag = 1;
+        }
+
+        last = ch;
+    }
+
+    // Count last line
+    if (characters > 0 && last != '\n')
+    {
+        lines++;
+    }
+
+    fclose(fp);
+
+    //Print results
+    printf("Characters: %d\n", characters);
+    printf("Words: %d\n", words);
+    printf("Lines: %d\n", lines);
+
+    return 0;
+}
