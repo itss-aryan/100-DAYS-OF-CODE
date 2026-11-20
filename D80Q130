@@ -1,0 +1,70 @@
+//Q130: Store multiple student records (name, roll number, marks) into a file using fprintf(). Then read them using fscanf() and display each record.
+/*
+Sample Test Cases:
+Input 1:
+Student 1 → Name: Asha, Roll: 101, Marks: 85; Student 2 → Name: Ravi, Roll: 102, Marks: 92
+Output 1:
+Name: Asha | Roll: 101 | Marks: 85
+Name: Ravi | Roll: 102 | Marks: 92
+*/
+
+#include <stdio.h>
+int main()
+{
+    FILE *fp;
+    char name[100];
+    int n, roll, marks;
+    int i;
+
+    // Take number of students
+    printf("No. of students: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Invalid number of students!");
+        return 1;
+    }
+
+    // Create file in write mode
+    fp = fopen("students.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Error creating file!");
+        return 1;
+    }
+
+    // Take student details and write to file
+    for (i = 0; i < n; i++)
+    {
+        scanf("%99s %d %d", name, &roll, &marks);
+
+        fprintf(fp, "%s %d %d \n", name, roll, marks);
+    }
+
+    // Close file after writing
+    if (fclose(fp) == EOF)
+    {
+        printf("Error saving file!");
+        return 1;
+    }
+
+    // Open file in read mode
+    fp = fopen("students.txt", "r");
+    if (fp == NULL)
+    {
+        printf("File not found!");
+        return 1;
+    }
+
+    // Read and display student records
+    while (fscanf(fp, "%99s %d %d", name, &roll, &marks) == 3)
+    {
+        printf("Name: %s | Roll: %d | Marks: %d\n", name, roll, marks);
+    }
+
+    // Close file after reading
+    fclose(fp);
+    return 0;
+}
